@@ -203,28 +203,28 @@ Define a DataBlock in the plc like:
 
 Then add a struct into your .Net application that is similiar to the DB in the plc:
 
-`public struct testStruct`
-`{`
-    `public bool varBool0;`
-    `public bool varBool1;`
-    `public bool varBool2;`
-    `public bool varBool3;`
-    `public bool varBool4;`
-    `public bool varBool5;`
-    `public bool varBool6;`
+`public struct testStruct
+{
+    public bool varBool0;
+    public bool varBool1;
+    public bool varBool2;
+    public bool varBool3;
+    public bool varBool4;
+    public bool varBool5;
+    public bool varBool6;
 
-    `public byte varByte0;`
-    `public byte varByte1;`
+    public byte varByte0;
+    public byte varByte1;
 
-    `public ushort varWord0;`
+    public ushort varWord0;
 
-    `public double varReal0;`
-    `public bool varBool7;`
-    `public double varReal1;`
+    public double varReal0;
+    public bool varBool7;
+    public double varReal1;
 
-    `public byte varByte2;`
-    `public UInt32 varDWord;`
-`}`
+    public byte varByte2;
+    public UInt32 varDWord;
+}`
 
 then you add the code to read or write the complete struct
 // reads a struct from DataBlock 1
