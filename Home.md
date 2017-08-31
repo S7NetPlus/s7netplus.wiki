@@ -311,8 +311,7 @@ then you add the code to read or write the complete struct
 TestClass testClass = new TestClass();
 plc.ReadClass(testClass, 1);
 ```
-Value conversion between C# and S7 plc
-
+## Value conversion between C# and S7 plc
 
 * Read S7 Word:
 ```
