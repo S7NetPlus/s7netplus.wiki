@@ -199,6 +199,7 @@ public ErrorCode WriteStruct(object structValue, int db, int startByteAdr = 0)
 
 Example:
 Define a DataBlock in the plc like:
+
 ![struct](https://github.com/killnine/s7netplus/blob/master/Documentation/struct.png)
 
 Then add a struct into your .Net application that is similiar to the DB in the plc:
