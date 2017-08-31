@@ -198,7 +198,7 @@ public ErrorCode WriteStruct(object structValue, int db, int startByteAdr = 0)
 •	startByteAdr: specified the first address of the byte to read (the default is zero).
 Example:
 You define a DataBlock in the plc like:
- 
+ ![struct](https://github.com/killnine/s7netplus/blob/master/Documentation/struct.png)
 Then you add a struct into your .Net application that is similiar to the DB in the plc:
 public struct testStruct
 {
@@ -239,7 +239,7 @@ public ErrorCode WriteClass(object classValue, int db, int startByteAdr = 0)
 •	startByteAdr: specified the first address of the byte to read (the default is zero).
 Example:
 You define a DataBlock in the plc like:
- 
+ ![struct](https://github.com/killnine/s7netplus/blob/master/Documentation/struct.png)
 Then you add a struct into your .Net application that is similiar to the DB in the plc:
 public class TestClass
 {
@@ -332,12 +332,12 @@ Let’s see these settings in TIA Portal V12
 DB property
 Select the DB in the left pane under “Program blocks” and press Alt-Enter (or in the contextual menu select “Properties…”)
 Uncheck Optimized block access, by default it’s checked.
- 
+ ![protection](https://github.com/killnine/s7netplus/blob/master/Documentation/protection.png)
 Protection
 Select the CPU project in the left pane and press Alt-Enter (or in the contextual menu select “Properties…”)
 In the item Protection, select “Full access” and Check “Permit access with PUT/GET ….” as in figure.
   
-
+![protection2](https://github.com/killnine/s7netplus/blob/master/Documentation/protection%202.png)
 
 
 
