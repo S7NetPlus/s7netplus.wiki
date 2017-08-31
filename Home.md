@@ -16,11 +16,11 @@ To get started with S7.Net you have to download and include the S7.Net.dll in yo
 ## Create a PLC instance, connect and disconnect
 
 To create an instance of the driver you need to use this constructor:
-```
+```csharp
 public Plc(CpuType cpu, string ip, Int16 rack, Int16 slot)
 ```
 * Cpu: this specify what CPU you are connecting to. The supported CPU are:
-```
+```csharp
 public enum CpuType {
     S7200 = 0,
     S7300 = 10,
@@ -36,16 +36,16 @@ public enum CpuType {
 Example:
 
 This code  creates a Plc object for a S7-300 plc at the IP address 127.0.0.1, for a plc in rack 0 with the cpu in slot 2:
-```
+```csharp
 Plc plc = new Plc(CpuType.S7300, "127.0.0.1", 0, 2);
 ```
 
 ## Connecting to the PLC
-```
+```csharp
 public ErrorCode Open()
 ```
 For example this line of code open the connection: 
-```
+```csharp
 plc.Open();
 ```
 
