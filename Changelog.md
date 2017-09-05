@@ -2,6 +2,7 @@
 
 ## 0.1.6
 * Support atomic bit writing protocol, instead of read-modify-write (PR nick.williams)
+* IsAvailable is not using the Ping class anymore. (PR thomasbargetzkuenz)
 
 ## 0.1.5
 * Classes with arrays can now be read/written from/to the plc (PR thomasbargetzkuenz)
