@@ -1,4 +1,3 @@
-# Planned releases
 This page will serve as a list of features / issues that are part of the next release and part of future releases.
 
 ## Next release
