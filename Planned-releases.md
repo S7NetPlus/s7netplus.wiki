@@ -1,5 +1,7 @@
 This page will serve as a list of features / issues that are part of the next release and part of future releases.
 
+See project page [Planned releases](https://github.com/killnine/s7netplus/projects/1) for details.
+
 ## Next release
 
 Proposed for **0.3.0**:
