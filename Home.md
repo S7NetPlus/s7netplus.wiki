@@ -44,7 +44,7 @@ Plc plc = new Plc(CpuType.S7300, "127.0.0.1", 0, 2);
 
 ## Connecting to the PLC
 ```csharp
-public ErrorCode Open()
+public void Open()
 ```
 For example this line of code open the connection: 
 ```csharp
@@ -62,7 +62,9 @@ plc.Close();
 
 ## Error handling 
 
-The Open() method returns an ErrorCode to check if the operation was successful. You should always check that it returns ErrorCode.NoError.
+Any method can cause a `PlcException` on various errors. You should implement a proper error handling.
+The `PlcException` provides an `ErrorCode` and an adequate error message.
+
 These are the types of errors:
 ```csharp
 public enum ErrorCode
@@ -78,22 +80,10 @@ public enum ErrorCode
     WriteData = 50
 }
 ```
-
-## Global error handling
-
-Not all methods returns an error. To check that a read or a write operation was successful, you can use:
-```csharp
-public ErrorCode LastErrorCode
-```
-and 
-```csharp
-public string LastErrorString
-```
-
  
 ## Check PLC availability
 
-To check if the plc is available (the IP address is reachable with a ping) you can use the property
+To check if the plc is available (opens a Socket) you can use the property
 ```csharp
 public bool IsAvailable
 ```
@@ -115,7 +105,7 @@ The library offers several methods to read variables. The basic one and the most
 ```csharp
 public byte[] ReadBytes(DataType dataType, int db, int startByteAdr, int count)
 
-public ErrorCode WriteBytes(DataType dataType, int db, int startByteAdr, byte[] value)
+public void WriteBytes(DataType dataType, int db, int startByteAdr, byte[] value)
 ```
 This reads all the bytes you specify from a given memory location. This method handles multiple requests automatically in case the number of bytes exceeds the maximum bytes that can be transferred in a single request.
 
@@ -139,7 +129,7 @@ public enum DataType
 Example:
 This method reads the first 200 bytes of DB1:
 ```csharp
-var bytes = plc.ReadBytes(DataType.DataBlock, 1,0,200);
+var bytes = plc.ReadBytes(DataType.DataBlock, 1, 0, 200);
 ```
 
 ## Read and decode / Write decoded
@@ -148,7 +138,7 @@ This method permits to read and receive an already decoded result based on the v
 ```csharp
 public object Read(DataType dataType, int db, int startByteAdr, VarType varType, int varCount)
 
-public ErrorCode Write(DataType dataType, int db, int startByteAdr, object value)
+public void Write(DataType dataType, int db, int startByteAdr, object value)
 ```
 * dataType: you have to specify the memory location with the enum DataType
 ```csharp
@@ -176,6 +166,7 @@ public enum VarType
     DInt,
     Real,
     String,
+    StringEx,
     Timer,
     Counter
 }
@@ -186,7 +177,7 @@ public enum VarType
 Example:
 This method reads the first 20 DWords of DB1:
 ```csharp
-var dwords = plc.Read(DataType.DataBlock, 1,0, VarType.DWord, 20);
+var dwords = plc.Read(DataType.DataBlock, 1, 0, VarType.DWord, 20);
 
 ```
 ## Read a single variable / Write a single variable
@@ -195,7 +186,7 @@ This method reads a single variable from the plc, by parsing the string and retu
 ```csharp
 public object Read(string variable)
 
-public ErrorCode Write(string variable, object value)
+public void Write(string variable, object value)
 ```
 
 * variable: specify the variable to read by using strings like “DB1.DBW20”, “T45”, “C21”, “DB1.DBD400”, etc.
@@ -212,7 +203,7 @@ This method reads all the bytes from a specified DB needed to fill a struct in C
 ```csharp
 public object ReadStruct(Type structType, int db, int startByteAdr = 0)
 
-public ErrorCode WriteStruct(object structValue, int db, int startByteAdr = 0)
+public void WriteStruct(object structValue, int db, int startByteAdr = 0)
 ```
 * structType: Type of the struct to be read, for example: typeOf(MyStruct))
 * db: index of the DB to read
@@ -237,9 +228,9 @@ public struct testStruct
     public byte varByte0;
     public byte varByte1;
     public ushort varWord0;
-    public double varReal0;
+    public float varReal0;
     public bool varBool7;
-    public double varReal1;
+    public float varReal1;
     public byte varByte2;
     public UInt32 varDWord;
 }
@@ -247,7 +238,7 @@ public struct testStruct
 then add the code to read or write the complete struct
 ```csharp
 // reads a struct from DataBlock 1
-testStruct test = (testStruct)plc.ReadStruct(typeof(testStruct), 1);
+testStruct test = (testStruct) plc.ReadStruct(typeof(testStruct), 1);
 ```
 ## Read a class / Write a class
 
@@ -255,7 +246,7 @@ This method reads all the bytes from a specified DB needed to fill a class in C#
 ```csharp
 public void ReadClass(object sourceClass, int db, int startByteAdr = 0)
 
-public ErrorCode WriteClass(object classValue, int db, int startByteAdr = 0)
+public void WriteClass(object classValue, int db, int startByteAdr = 0)
 ```
 * sourceClass: instance of the class that you want to assign the values
 * db: index of the DB to read
@@ -282,9 +273,9 @@ public class TestClass
 
     public ushort varWord0 { get; set;}
 
-    public double varReal0 { get; set;}
+    public float varReal0 { get; set;}
     public bool varBool7 { get; set;}
-    public double varReal1 { get; set;}
+    public float varReal1 { get; set;}
 
     public byte varByte2 { get; set;}
     public UInt32 varDWord { get; set;}
