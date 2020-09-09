@@ -57,13 +57,14 @@ plc.Write("DB1.DBD40", val.ConvertToUInt());
 
 * Read S7 String
 ```csharp
-// reads a string from DataBlock 156 at adress 0 with a length of 50 characters
+// reads a string from DataBlock 156 at address 0 with a length of 50 characters
 var tempString = plc.Read(DataType.DataBlock, 156, 0, VarType.StringEx, 50, 0);      
 myString = tempString.ToString();
 ```
 
 * Read Bool/Bit from byte
 ```csharp
+// reads 1 byte from DataBlock 153 at address 0
 myByte = plc.ReadBytes(DataType.DataBlock, 153, 0, 1); // myByte = 5 = 0000 0101
 myByte.SelectBit(0)  // true
 myByte.SelectBit(1)  // false
