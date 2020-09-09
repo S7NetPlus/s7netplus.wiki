@@ -72,5 +72,6 @@ myByte.SelectBit(1)  // false
 
 * Write bool/bit from byte
 ```csharp
+// writes FALSE to DataBlock 157, startAddress 0, bitAddress 0
 plc.WriteBit(DataType.DataBlock, 157, 0, 0, false);
 ```
