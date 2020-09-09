@@ -62,6 +62,40 @@ var tempString = plc.Read(DataType.DataBlock, 156, 0, VarType.StringEx, 50, 0);
 myString = tempString.ToString();
 ```
 
+* Write S7 String, you should convert into a bytearray first
+```csharp
+// helper function to convert String into ByteArray
+private byte[] ConvertStringToByteArray(string myString)
+        {
+            // convert myString into ByteArray
+            // for S7-String-Format:
+            // 1. Byte = maximum length of the String
+            // 2. Byte = actual length of the String         
+   
+            int maximumLength = 50; // <-- according to the length of your S7-String, here STRING[50]
+            int actualLength = myString.Length;
+            byte[] string = System.Text.Encoding.Default.GetBytes(myString);
+            byte[] bytearray = new byte[actualLength + 2];
+
+            bytearray[0] = Convert.ToByte(maximumLength);
+            bytearray[1] = Convert.ToByte(actualLenght);
+
+            // copy string-array into bytearray, begin at 3. byte 
+            for (int i = 2; i < bytearray.Length; i++)
+            {
+                bytearray[i] = string[i - 2];
+            }
+
+            return bytearray;
+        }
+
+// use the helper function to convert myString into S7-String and write it to the plc
+// write the string into DataBlock 204, startAddress 0
+byte[] byteArray;
+byteArray = ConvertStringToByteArray(myString);
+plc.WriteBytes(DataType.DataBlock, 204, 0, byteArray);
+```
+
 * Read Bool/Bit from byte
 ```csharp
 // reads 1 byte from DataBlock 153 at address 0
