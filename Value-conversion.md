@@ -54,7 +54,7 @@ plc.Write("DB1.DBD40", val.ConvertToUInt());
 
 * Read bool from byte
 ```
-byte myByte = 5;     // 0000 0101
+myByte = plc.ReadBytes(DataType.DataBlock, 153, 0, 1); // myByte = 5 = 0000 0101
 myByte.SelectBit(0)  // true
 myByte.SelectBit(1)  // false
 ```
