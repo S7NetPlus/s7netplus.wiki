@@ -284,6 +284,6 @@ public class TestClass
 then add the code to read or write the complete struct
 ```csharp
 // reads a struct from DataBlock 1, startAddress 0
-TestClass testClass = new TestClass();
-plc.ReadClass(testClass, 1, 0);
+TestClass myTestClass = new TestClass();
+plc.ReadClass(myTestClass, 1, 0);
 ```
