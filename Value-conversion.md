@@ -49,7 +49,7 @@ double result = ((uint)plc.Read("DB1.DBD40")).ConvertToDouble();
 * Write S7 Real, you need to use ConvertToInt():
 ```
 double val = 35.687;
-plc.Write("DB1.DBD40", val.ConvertToUInt());
+plc.Write("DB1.DBD40", val.ConvertToInt());
 ```
 
 * Read bool from byte
