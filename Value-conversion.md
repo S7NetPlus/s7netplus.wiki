@@ -46,12 +46,12 @@ plc.Write("DB1.DBD60", value);
 
 * Read S7 Real, you need to use ConvertToFloat():
 ```csharp
-double result = ((uint)plc.Read("DB1.DBD40")).ConvertToFloat();
+float result = ((uint)plc.Read("DB1.DBD40")).ConvertToFloat();
 ```
 
 * Write S7 Real, you need to use ConvertToUInt():
 ```csharp
-double val = 35.687;
+float val = (float)35.687;
 plc.Write("DB1.DBD40", val.ConvertToUInt());
 ```
 
