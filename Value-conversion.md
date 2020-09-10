@@ -44,9 +44,9 @@ int value = -60000;
 plc.Write("DB1.DBD60", value);
 ```
 
-* Read S7 Real, you need to use ConvertToDouble():
+* Read S7 Real, you need to use ConvertToFloat():
 ```csharp
-double result = ((uint)plc.Read("DB1.DBD40")).ConvertToDouble();
+double result = ((uint)plc.Read("DB1.DBD40")).ConvertToFloat();
 ```
 
 * Write S7 Real, you need to use ConvertToUInt():
