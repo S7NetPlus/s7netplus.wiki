@@ -33,12 +33,12 @@ uint val = 1000;
 plc.Write("DB1.DBD40", val);
 ```
 
-* Read S7 Dint, you need to use ConvertToInt():
+* Read S7 DInt, you need to use ConvertToInt():
 ```csharp
 int result2 = ((uint)plc.Read("DB1.DBD60")).ConvertToInt();
 ```
 
-* Write S7 Dint:
+* Write S7 DInt:
 ```csharp
 int value = -60000;
 plc.Write("DB1.DBD60", value);
