@@ -294,9 +294,9 @@ plc.ReadClass(myTestClass, 1, 0);
 This method reads multiple variables in a single request. The variables can be locatet in the same or in different data blocks.
 
 ```csharp
-public void Plc.ReadMultibleVars(List<DataItem>dataItems);
+public void Plc.ReadMultibleVars(List<DataItem> dataItems);
 ```
-* **List**: you have to specifiy a list which contains all DataItems you want to read
+* **List<>**: you have to specifiy a list of DataItem which contains all data items you want to read
 
 
 Example: this method reads several variables from a data block
