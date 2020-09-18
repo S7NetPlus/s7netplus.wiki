@@ -289,7 +289,7 @@ then add the code to read or write the complete struct
 TestClass myTestClass = new TestClass();
 plc.ReadClass(myTestClass, 1, 0);
 ```
-# Read multiple variables
+## Read multiple variables
 
 This method reads multiple variables in a single request. The variables can be locatet in the same or in different data blocks.
 
