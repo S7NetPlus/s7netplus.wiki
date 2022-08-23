@@ -1,0 +1,1 @@
+IsAvailable property is not exit, please remove it from this document
