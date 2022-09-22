@@ -1,1 +1,1 @@
-IsAvailable property is not exit, please remove it from this document
+IsAvailable property does not exist, please remove it from this document
